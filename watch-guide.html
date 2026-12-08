@@ -1,0 +1,1559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050607">
+<title>DOOMSDAY — The Multiverse DNA</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+ --bg:#050607;
+ --panel:#101413;
+ --muted:#89928e;
+ --white:#f1f4f1;
+ --line:#29332e;
+ --crimson:#e32636;
+ --tangerine:#f47b20;
+ --gold:#e8bd35;
+ --emerald:#24b879;
+ --cobalt:#397be8;
+ --violet:#9363e8;
+ --mahogany:#9b563f;
+ --onyx:#aab0b3;
+ --plum:#a33d83;
+ --blood:#700d19;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Inter,Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+.topbar{
+ position:sticky;top:0;z-index:20;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 5%;background:#050607ef;
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(16px);
+}
+.brand{
+ font-family:'Barlow Condensed',sans-serif;
+ font-size:25px;font-weight:900;letter-spacing:3px;
+}
+.brand span{color:var(--crimson)}
+.nav{display:flex;gap:22px;align-items:center;font-size:12px;color:#aab2ad}
+.nav a:hover{color:white}
+.back{
+ border:1px solid #46514b;background:transparent;color:white;
+ padding:9px 15px;border-radius:4px;font-size:11px;
+}
+.back:hover{background:#202a24}
+
+.hero{
+ min-height:65vh;display:flex;flex-direction:column;
+ justify-content:center;padding:80px 8%;
+ background:
+ radial-gradient(ellipse at 80% 40%,#52101b55,transparent 45%),
+ linear-gradient(120deg,#0a100d,#050607 65%);
+ border-bottom:1px solid var(--line);
+}
+.eyebrow{color:var(--crimson);letter-spacing:5px;font-size:11px;font-weight:800}
+.hero h1{
+ font-family:'Barlow Condensed',sans-serif;
+ font-size:clamp(65px,12vw,150px);line-height:.83;
+ margin:20px 0;letter-spacing:-3px;
+}
+.hero h1 span{color:var(--crimson)}
+.hero p{max-width:650px;color:#a3ada6;line-height:1.8;font-size:14px}
+.hero-actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.primary,.secondary{
+ padding:13px 20px;border-radius:3px;font-weight:800;
+ font-size:11px;letter-spacing:1px;
+}
+.primary{background:var(--crimson);color:white;border:1px solid var(--crimson)}
+.secondary{background:transparent;color:white;border:1px solid #59635d}
+
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:55px}
+.stat strong{display:block;font-family:'Barlow Condensed';font-size:32px}
+.stat small{font-size:9px;color:var(--muted);letter-spacing:2px}
+
+.section{padding:75px 6%;border-bottom:1px solid var(--line)}
+.section-heading{margin-bottom:35px}
+.section-heading small{color:var(--crimson);letter-spacing:4px;font-size:10px;font-weight:800}
+.section-heading h2{
+ font-family:'Barlow Condensed';font-size:clamp(40px,6vw,70px);
+ margin:8px 0;line-height:1;
+}
+.section-heading p{color:var(--muted);font-size:13px;line-height:1.7;max-width:700px}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.controls input,.controls select{
+ background:#101713;color:white;border:1px solid #354038;
+ padding:12px;border-radius:4px;min-width:180px;
+}
+.controls input{flex:1}
+
+.movie-layout{
+ display:grid;grid-template-columns:1fr 1.2fr;
+ gap:25px;margin-top:30px;
+}
+.movie-list,.movie-detail{
+ border:1px solid var(--line);background:var(--panel);
+ border-radius:7px;padding:22px;
+}
+.movie-list{max-height:650px;overflow:auto}
+.movie-list h3,.movie-detail h3{
+ font-family:'Barlow Condensed';font-size:25px;margin:0 0 15px;
+}
+.movie-item{
+ display:flex;align-items:center;gap:12px;padding:12px 7px;
+ border-bottom:1px solid #222c26;cursor:pointer;
+}
+.movie-item:hover,.movie-item.selected{background:#202a24}
+.color-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.movie-item span{font-size:12px}
+.movie-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.movie-detail{min-height:290px}
+.movie-detail .category{font-size:10px;letter-spacing:3px;color:var(--crimson)}
+.movie-detail h2{font-family:'Barlow Condensed';font-size:43px;margin:12px 0}
+.movie-detail p{font-size:13px;line-height:1.8;color:#aab4ad}
+.detail-meta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.pill{padding:7px 10px;border:1px solid #344038;border-radius:20px;font-size:9px;color:#b9c4bc}
+.watched{display:flex;align-items:center;gap:10px;margin-top:25px;font-size:12px;color:#c4cec6}
+.watched input{accent-color:var(--crimson);width:17px;height:17px}
+
+/* CHARACTER DNA */
+.character-list{display:grid;gap:30px}
+.character-group{
+ border:1px solid var(--line);
+ background:linear-gradient(120deg,#101713,#090d0b);
+ border-radius:7px;padding:22px;
+}
+.character-group-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap;margin-bottom:18px;
+}
+.character-group-heading h3{
+ font-family:'Barlow Condensed';font-size:30px;
+ margin:0;letter-spacing:1px;
+}
+.character-group-heading small{
+ color:var(--muted);font-size:9px;letter-spacing:2px;
+}
+.character-row{
+ border-top:1px solid #26302a;
+ padding:20px 0 12px;
+}
+.character-top{
+ display:flex;justify-content:space-between;
+ gap:12px;align-items:flex-start;flex-wrap:wrap;
+}
+.character-name{
+ font-family:'Barlow Condensed';font-size:25px;
+}
+.character-actor{
+ display:block;color:#a0aaa3;font-size:10px;margin-top:5px;
+}
+.character-role{
+ color:#aab4ad;font-size:10px;text-align:right;
+}
+.character-note{
+ color:#89928e;font-size:11px;line-height:1.7;
+ margin:10px 0 4px;max-width:850px;
+}
+.character-track{
+ display:flex;align-items:flex-start;
+ gap:0;overflow-x:auto;
+ padding:22px 4px 14px;
+ scrollbar-color:#46534a #0b100d;
+}
+.character-film{
+ flex:0 0 150px;min-width:150px;
+ position:relative;display:flex;
+ flex-direction:column;align-items:center;
+ text-align:center;gap:9px;
+}
+.character-film:not(:last-child):after{
+ content:"";position:absolute;
+ height:2px;background:#354038;
+ width:100%;left:50%;top:7px;z-index:0;
+}
+.character-film .point{
+ width:15px;height:15px;border-radius:50%;
+ position:relative;z-index:1;
+ background:var(--node-color);
+ box-shadow:0 0 14px var(--node-color);
+ border:2px solid #e4e8e5;
+}
+.character-film .film-year{
+ color:var(--node-color);
+ font-size:10px;letter-spacing:1px;font-weight:800;
+}
+.character-film .film-title{
+ color:#d5ddd7;font-size:10px;line-height:1.5;
+ max-width:140px;
+}
+.character-film .film-note{
+ color:#8e9a91;font-size:9px;line-height:1.5;
+ max-width:140px;
+}
+.character-empty{
+ color:#879189;font-size:12px;padding:20px 0;
+}
+
+/* MOVIE DNA */
+.dna-section{
+ padding:90px 6% 100px;
+ background:
+ radial-gradient(ellipse at 50% 45%,#261019 0%,#0b0d0c 50%,#050607 100%);
+ border-top:1px solid #3b2025;
+ border-bottom:1px solid var(--line);
+}
+.dna-section .section-heading h2{color:white}
+.dna-section .section-heading h2 span{color:var(--crimson)}
+
+.dna-controls{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:15px;flex-wrap:wrap;margin:20px 0;
+}
+.scroll-lock{
+ display:flex;align-items:center;gap:10px;
+ border:1px solid #68404a;background:#160d11;
+ color:white;padding:13px 18px;border-radius:4px;
+ font-size:10px;font-weight:900;letter-spacing:2px;
+ transition:.2s;
+}
+.scroll-lock:hover{background:#2a1119;border-color:var(--crimson)}
+.scroll-lock.locked{
+ background:var(--crimson);
+ border-color:var(--crimson);
+ box-shadow:0 0 22px #e3263650;
+}
+.lock-indicator{
+ width:8px;height:8px;border-radius:50%;
+ background:#7d8980;
+}
+.scroll-lock.locked .lock-indicator{
+ background:white;box-shadow:0 0 10px white;
+}
+.lock-status{
+ color:#89928e;font-size:10px;letter-spacing:1px;
+}
+
+.dna-shell{
+ position:relative;height:390px;overflow:hidden;
+ border:1px solid #42242b;border-radius:8px;
+ background:radial-gradient(ellipse at center,#21151a,#080b09 75%);
+}
+.dna-track{
+ position:absolute;left:0;top:0;height:100%;
+ display:flex;align-items:center;will-change:transform;
+}
+.dna-line{
+ position:absolute;left:0;right:0;height:2px;
+ background:linear-gradient(90deg,#e32636,#f47b20,#e8bd35,#24b879,#397be8,#9363e8,#a33d83,#700d19);
+ top:50%;opacity:.75;
+}
+.dna-node{
+ position:relative;flex:0 0 180px;height:100%;
+ display:flex;align-items:center;justify-content:center;
+ border:0;background:transparent;color:white;
+}
+.dna-node:before,.dna-node:after{
+ content:"";position:absolute;width:12px;height:12px;
+ border-radius:50%;background:var(--node-color);
+ box-shadow:0 0 17px var(--node-color);
+ top:calc(50% - 6px);transition:.25s;
+}
+.dna-node:after{
+ width:7px;height:7px;top:calc(50% - 3px);
+ background:white;opacity:.7;
+}
+.dna-node .stem{
+ position:absolute;width:2px;height:95px;
+ background:linear-gradient(transparent,var(--node-color),transparent);
+ top:calc(50% - 95px);
+}
+.dna-node:nth-child(even) .stem{top:50%;height:95px}
+.dna-node .node-label{
+ position:absolute;top:calc(50% - 145px);
+ width:150px;text-align:center;font-size:10px;
+ line-height:1.4;color:#c7d0ca;
+}
+.dna-node:nth-child(even) .node-label{top:calc(50% + 112px)}
+.dna-node .node-year{
+ display:block;color:var(--node-color);
+ font-size:9px;letter-spacing:2px;margin-bottom:5px;
+}
+.dna-node.active:before{
+ transform:scale(1.8);
+ box-shadow:0 0 28px var(--node-color);
+}
+.dna-node.active .node-label{color:white}
+.dna-node:hover:before{transform:scale(1.7)}
+.dna-node:focus-visible{outline:2px solid white;outline-offset:-5px}
+
+.timeline-hint{
+ position:absolute;bottom:13px;left:0;right:0;
+ text-align:center;font-size:9px;letter-spacing:2px;
+ color:#89928e;pointer-events:none;
+}
+.progress-wrap{height:3px;background:#202822;margin-top:20px}
+.progress-fill{height:100%;width:0;background:var(--crimson);transition:width .2s}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+.legend span{font-size:9px;color:#aab4ad;display:flex;align-items:center;gap:6px}
+.legend i{width:8px;height:8px;border-radius:50%}
+.footer{padding:40px 6%;color:#657168;font-size:10px;line-height:1.8}
+
+body.scroll-locked{
+ overflow:hidden;
+}
+body.scroll-locked .topbar{
+ pointer-events:auto;
+}
+
+@media(max-width:800px){
+ .nav{display:none}
+ .movie-layout{grid-template-columns:1fr}
+ .dna-shell{height:340px}
+ .section{padding:55px 5%}
+ .hero{min-height:60vh;padding:65px 6%}
+ .stats{gap:22px}
+ .character-group{padding:15px}
+ .character-film{flex-basis:125px;min-width:125px}
+ .character-film .film-title,.character-film .film-note{max-width:115px}
+}
+
+/* =====================================================
+   DOOMSDAY DNA REDESIGN — SILVER / BLACK / GREEN
+===================================================== */
+
+:root{
+ --dna-green:#39ff85;
+ --dna-green-dark:#087d43;
+ --dna-silver:#c4d0cb;
+ --dna-grey:#68756e;
+ --dna-black:#050907;
+}
+
+#dnaParticles{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:1;
+ pointer-events:none;
+ opacity:.65;
+}
+
+body>*:not(#dnaParticles){
+ position:relative;
+ z-index:2;
+}
+
+/* Character DNA lock controls */
+.character-lock-controls{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:20px 0 25px;
+}
+
+.dna-lock-button{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:13px 18px;
+ background:#101713;
+ border:1px solid #42614d;
+ color:#e8f5ec;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:2px;
+ transition:.2s;
+}
+
+.dna-lock-button:hover{
+ border-color:var(--dna-green);
+ background:#14231a;
+}
+
+.dna-lock-button.locked{
+ background:#123b25;
+ border-color:var(--dna-green);
+ box-shadow:0 0 20px #39ff8540;
+}
+
+.dna-lock-button .lock-indicator{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#68756e;
+}
+
+.dna-lock-button.locked .lock-indicator{
+ background:var(--dna-green);
+ box-shadow:0 0 12px var(--dna-green);
+}
+
+.dna-lock-status{
+ color:#8fa397;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* Green particle backdrop */
+.character-group,
+.character-row,
+.dna-section,
+.dna-shell{
+ border-color:#263c30;
+}
+
+.character-group{
+ background:linear-gradient(135deg,#101713ed,#080d0aed);
+}
+
+.character-row{
+ border-color:#24372b;
+}
+
+.character-name,
+.character-group-heading h3{
+ color:#e3eee7;
+}
+
+.character-film .point{
+ border:2px solid #c7e9d4;
+ box-shadow:0 0 14px var(--dna-green);
+}
+
+.character-film:not(:last-child):after{
+ background:linear-gradient(90deg,#39ff85,#667c6d);
+ opacity:.65;
+}
+
+/* Horizontal Character DNA */
+.character-track{
+ overflow-x:auto;
+ overflow-y:hidden;
+ cursor:grab;
+ overscroll-behavior-x:contain;
+ scrollbar-width:thin;
+ scrollbar-color:#39ff85 #111914;
+ scroll-behavior:smooth;
+}
+
+.character-track:active{
+ cursor:grabbing;
+}
+
+/* Movie DNA section */
+.dna-section{
+ background:
+ radial-gradient(ellipse at 50% 45%,#153322 0%,#0a110c 48%,#050907 100%);
+ border-top:1px solid #31533c;
+}
+
+.dna-section .section-heading h2 span{
+ color:var(--dna-green);
+ text-shadow:0 0 20px #39ff8555;
+}
+
+.dna-controls{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+ margin:20px 0;
+}
+
+.scroll-lock{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ background:#101713;
+ border:1px solid #42614d;
+ color:#e8f5ec;
+ padding:13px 18px;
+ border-radius:4px;
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+
+.scroll-lock:hover{
+ border-color:var(--dna-green);
+}
+
+.scroll-lock.locked{
+ background:#123b25;
+ border-color:var(--dna-green);
+ box-shadow:0 0 20px #39ff8540;
+}
+
+.scroll-lock .lock-indicator{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#68756e;
+}
+
+.scroll-lock.locked .lock-indicator{
+ background:var(--dna-green);
+ box-shadow:0 0 12px var(--dna-green);
+}
+
+.lock-status{
+ color:#9aafa0;
+ font-size:10px;
+ letter-spacing:1px;
+}
+
+/* Real horizontal movie DNA viewport */
+.dna-shell{
+ position:relative;
+ height:390px;
+ overflow-x:auto;
+ overflow-y:hidden;
+ border:1px solid #365342;
+ border-radius:8px;
+ background:
+ radial-gradient(ellipse at center,#15271b,#080d09 78%);
+ overscroll-behavior-x:contain;
+ scrollbar-width:thin;
+ scrollbar-color:var(--dna-green) #111914;
+ cursor:grab;
+}
+
+.dna-shell:active{
+ cursor:grabbing;
+}
+
+.dna-track{
+ position:relative;
+ left:auto;
+ top:auto;
+ height:100%;
+ width:max-content;
+ min-width:100%;
+ display:flex;
+ align-items:center;
+ will-change:auto;
+ transform:none!important;
+}
+
+.dna-helix-art{
+ position:absolute;
+ top:0;
+ left:0;
+ height:100%;
+ pointer-events:none;
+ overflow:visible;
+}
+
+.dna-helix-art path{
+ fill:none;
+ stroke-linecap:round;
+ stroke-width:4;
+ opacity:.85;
+}
+
+.dna-helix-art .strand-one{
+ stroke:#39ff85;
+ filter:drop-shadow(0 0 5px #39ff85);
+}
+
+.dna-helix-art .strand-two{
+ stroke:#b8c8bf;
+ filter:drop-shadow(0 0 5px #b8c8bf);
+}
+
+.dna-helix-art .rung{
+ stroke:#769c81;
+ stroke-width:2;
+ opacity:.55;
+}
+
+.dna-node{
+ position:relative;
+ flex:0 0 180px;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:0;
+ background:transparent;
+ color:white;
+}
+
+.dna-node:before,
+.dna-node:after{
+ content:"";
+ position:absolute;
+ width:15px;
+ height:15px;
+ border-radius:50%;
+ background:var(--dna-green);
+ box-shadow:0 0 16px var(--dna-green);
+ left:calc(50% - 7px);
+ top:calc(50% + var(--wave,0px));
+ transition:.2s;
+}
+
+.dna-node:after{
+ width:13px;
+ height:13px;
+ left:calc(50% - 6px);
+ top:calc(50% - var(--wave,0px));
+ background:var(--dna-silver);
+ box-shadow:0 0 15px #c4d0cb;
+}
+
+.dna-node .dna-rung{
+ position:absolute;
+ width:3px;
+ height:calc(var(--rung-height,90px));
+ left:calc(50% - 1px);
+ top:calc(50% - var(--rung-height,90px)/2);
+ background:linear-gradient(
+  to bottom,
+  var(--dna-silver),
+  var(--dna-green)
+ );
+ opacity:.8;
+}
+
+.dna-node .stem{
+ display:none;
+}
+
+.dna-node .node-label{
+ position:absolute;
+ width:155px;
+ left:50%;
+ transform:translateX(-50%);
+ text-align:center;
+ top:calc(50% - 155px);
+ font-size:10px;
+ line-height:1.5;
+ color:#d5e4d9;
+}
+
+.dna-node:nth-child(even) .node-label{
+ top:calc(50% + 115px);
+}
+
+.dna-node .node-year{
+ display:block;
+ color:var(--dna-green);
+ font-size:11px;
+ letter-spacing:2px;
+ margin-bottom:6px;
+ font-weight:900;
+}
+
+.dna-node.active:before,
+.dna-node.active:after{
+ transform:scale(1.6);
+}
+
+.dna-node.active .node-label{
+ color:white;
+ text-shadow:0 0 10px #39ff8555;
+}
+
+.dna-node:hover:before,
+.dna-node:hover:after{
+ transform:scale(1.5);
+}
+
+.timeline-hint{
+ position:sticky;
+ left:0;
+ width:100%;
+ bottom:12px;
+ text-align:center;
+ font-size:9px;
+ letter-spacing:2px;
+ color:#9cb7a3;
+ pointer-events:none;
+ z-index:3;
+}
+
+.progress-wrap{
+ background:#1a2b20;
+}
+
+.progress-fill{
+ background:linear-gradient(90deg,#087d43,#39ff85,#c4d0cb);
+ box-shadow:0 0 10px #39ff85;
+}
+
+.legend i{
+ box-shadow:0 0 8px currentColor;
+}
+
+/* Scroll lock freezes vertical page movement,
+   but does not disable horizontal DNA movement. */
+body.dna-vertical-locked{
+ overflow:hidden!important;
+}
+
+@media(max-width:800px){
+ .dna-shell{height:340px}
+ .dna-node{flex-basis:150px}
+ .dna-node .node-label{width:130px}
+}
+
+</style>
+<link rel="stylesheet" href="doomsday-pro.css">
+<style>.pro-dock{margin:30px 0 0;max-width:640px;animation:none}.pro-actions .pro-btn.ghost span{display:inline}.topbar .pro-actions{margin-left:auto;margin-right:14px}body .pro-bar{display:none}</style>
+</head>
+
+<body>
+<div class="pro-progress"></div>
+
+<header class="topbar">
+ <a class="brand" href="index.html">DOOM<span>SDAY</span></a>
+ <nav class="nav">
+  <a href="#movies">MOVIES</a>
+  <a href="#characterDNA">CHARACTERS</a>
+  <a href="#movieDNA">MOVIE DNA</a>
+ </nav>
+ <div class="pro-actions"><a class="pro-btn ghost" data-trailer><span>Trailer</span></a><a class="pro-btn solid" data-tickets>Book tickets</a></div>
+ <a class="back" href="index.html">← ARCHIVE</a>
+</header>
+
+<section class="hero">
+ <small class="eyebrow">THE MULTIVERSE ARCHIVE / WATCH GUIDE</small>
+ <h1>THE MCU<br><span>DNA.</span></h1>
+ <p>
+  Every universe leaves a trace. Explore the cinematic timeline,
+  discover the characters and follow their journeys through the
+  Marvel Cinematic Universe.
+ </p>
+ <div class="hero-actions">
+  <a class="primary" href="#movies">EXPLORE MOVIES</a>
+  <a class="secondary" href="#characterDNA">CHARACTER TIMELINES</a>
+ </div>
+ <div class="pro-dock"><div class="pro-dock-head"><span>DOOMSDAY BEGINS <b data-region-label></b></span><span class="pro-toggle"><button type="button" data-region="india" aria-pressed="true">INDIA</button><button type="button" data-region="worldwide" aria-pressed="false">WORLD</button></span></div><div class="pro-count" role="timer"><div class="pro-unit"><span class="pro-num" data-unit="d">00</span><span class="pro-lab">DAYS</span></div><div class="pro-unit"><span class="pro-num" data-unit="h">00</span><span class="pro-lab">HOURS</span></div><div class="pro-unit"><span class="pro-num" data-unit="m">00</span><span class="pro-lab">MIN</span></div><div class="pro-unit"><span class="pro-num" data-unit="s">00</span><span class="pro-lab">SEC</span></div></div><div class="pro-live">NOW IN CINEMAS</div></div>
+ <div class="stats">
+  <div class="stat"><strong id="totalMovies">0</strong><small>MOVIES</small></div>
+  <div class="stat"><strong id="watchedCount">0</strong><small>WATCHED</small></div>
+  <div class="stat"><strong id="totalPoints">0</strong><small>POINTS</small></div>
+ </div>
+</section>
+
+<!-- MOVIE DATABASE -->
+<section class="section" id="movies">
+ <div class="section-heading">
+  <small>01 / THE ARCHIVE</small>
+  <h2>THE MOVIE DATABASE</h2>
+  <p>Search the watch guide, inspect a movie and track your progress.</p>
+ </div>
+ <div class="controls">
+  <input id="movieSearch" placeholder="Search movies...">
+  <select id="movieFilter">
+   <option value="all">All movies</option>
+   <option value="essential">Essential watchlist</option>
+   <option value="unwatched">Not watched</option>
+   <option value="watched">Watched</option>
+  </select>
+ </div>
+ <div class="movie-layout">
+  <div class="movie-list">
+   <h3>FILM INDEX</h3>
+   <div id="movieItems"></div>
+  </div>
+  <article class="movie-detail" id="movieDetail">
+   <div class="category">SELECT A FILM</div>
+   <h2>THE MULTIVERSE</h2>
+   <p>Select any movie from the list to see its details here.</p>
+  </article>
+ </div>
+</section>
+
+<!-- CHARACTER DNA -->
+<section class="section" id="characterDNA">
+ <div class="section-heading">
+  <small>02 / CHARACTER CONNECTIONS</small>
+  <h2>CHARACTER DNA</h2>
+  <p>
+   Character appearances are displayed using the supplied film lists.
+   Each bright dot represents a listed film appearance. Series debuts
+   and special appearance notes are shown separately.
+  </p>
+ </div>
+ <div class="controls">
+  <input id="characterSearch" placeholder="Search character, actor or group...">
+ </div>
+ <div class="character-list" id="characterList"></div>
+</section>
+
+<!-- MOVIE DNA AT THE BOTTOM -->
+<section class="dna-section" id="movieDNA">
+ <div class="section-heading">
+  <small>03 / THE CINEMATIC STRAND</small>
+  <h2>THE MOVIE <span>DNA.</span></h2>
+  <p>
+   You've reached the final timeline. Scroll through the cinematic
+   strand: the DNA moves horizontally as you travel down this section.
+   Each coloured dot represents one movie.
+  </p>
+ </div>
+
+ <div class="dna-controls">
+  <button class="scroll-lock" id="scrollLockButton" type="button" aria-pressed="false">
+   <i class="lock-indicator"></i>
+   <span id="scrollLockLabel">LOCK SCROLL</span>
+  </button>
+  <span class="lock-status" id="scrollLockStatus">SCROLL LOCK: OFF</span>
+ </div>
+
+ <div class="dna-shell" id="timelineShell">
+  <div class="dna-track" id="dnaTrack">
+   <div class="dna-line"></div>
+  </div>
+  <div class="timeline-hint" id="timelineHint">
+   SCROLL DOWN TO TRAVEL THROUGH THE MULTIVERSE ↓
+  </div>
+ </div>
+
+ <div class="progress-wrap">
+  <div class="progress-fill" id="timelineProgress"></div>
+ </div>
+
+ <div class="legend" id="legend"></div>
+</section>
+
+<footer class="footer">
+ DOOMSDAY — THE MULTIVERSE ARCHIVE<br>
+ Unofficial fan-made project. Not affiliated with Marvel Studios or Disney.
+ Character appearances follow the supplied lists. Some cameo and post-credit
+ appearances are identified in their notes.
+</footer>
+
+<script>
+/* =====================================================
+   MOVIE DATABASE
+   Existing 35-film list preserved.
+===================================================== */
+
+const movies = [
+ {id:1,title:"Captain America: The First Avenger",year:2011,color:"Crimson",shade:"#e32636",essential:true,summary:"Steve Rogers becomes Captain America during World War II. The story introduces the Tesseract and the origins of a legendary hero.",characters:["Steve Rogers","Peggy Carter","Bucky Barnes","Howard Stark","Red Skull"]},
+ {id:2,title:"Captain Marvel",year:2019,color:"Tangerine",shade:"#f47b20",essential:false,summary:"Carol Danvers discovers her past and becomes one of the universe's most powerful heroes.",characters:["Carol Danvers","Nick Fury","Phil Coulson"]},
+ {id:3,title:"Iron Man",year:2008,color:"Gold",shade:"#e8bd35",essential:false,summary:"Tony Stark builds a new identity after a life-changing experience and becomes Iron Man.",characters:["Tony Stark","James Rhodes","Pepper Potts","Nick Fury"]},
+ {id:4,title:"Iron Man 2",year:2010,color:"Gold",shade:"#e8bd35",essential:false,summary:"Tony faces new challenges as his identity becomes public and new players enter the story.",characters:["Tony Stark","James Rhodes","Pepper Potts","Nick Fury","Natasha Romanoff"]},
+ {id:5,title:"The Incredible Hulk",year:2008,color:"Emerald",shade:"#24b879",essential:false,summary:"Bruce Banner searches for a way to control the transformation that changed his life.",characters:["Bruce Banner","Betty Ross","Emil Blonsky"]},
+ {id:6,title:"Thor",year:2011,color:"Cobalt",shade:"#397be8",essential:false,summary:"Thor is sent to Earth and learns what it means to be worthy of his power.",characters:["Thor","Loki","Jane Foster","Odin"]},
+ {id:7,title:"The Avengers",year:2012,color:"Crimson",shade:"#e32636",essential:true,summary:"Earth's mightiest heroes assemble when a threat arrives from beyond Earth.",characters:["Tony Stark","Steve Rogers","Thor","Bruce Banner","Natasha Romanoff","Clint Barton","Loki","Nick Fury"]},
+ {id:8,title:"Thor: The Dark World",year:2013,color:"Cobalt",shade:"#397be8",essential:false,summary:"Thor confronts an ancient enemy connected to a powerful cosmic force.",characters:["Thor","Loki","Jane Foster","Odin"]},
+ {id:9,title:"Captain America: The Winter Soldier",year:2014,color:"Crimson",shade:"#e32636",essential:false,summary:"Steve Rogers uncovers a conspiracy that challenges his trust in the organisations around him.",characters:["Steve Rogers","Natasha Romanoff","Bucky Barnes","Nick Fury","Sam Wilson"]},
+ {id:10,title:"Guardians of the Galaxy",year:2014,color:"Violet",shade:"#9363e8",essential:false,summary:"A group of unlikely space adventurers become connected through a powerful cosmic object.",characters:["Peter Quill","Gamora","Drax","Rocket","Groot"]},
+ {id:11,title:"Guardians of the Galaxy Vol. 2",year:2017,color:"Violet",shade:"#9363e8",essential:false,summary:"The Guardians discover more about Peter Quill's origins and what makes a family.",characters:["Peter Quill","Gamora","Drax","Rocket","Groot","Nebula","Mantis"]},
+ {id:12,title:"Avengers: Age of Ultron",year:2015,color:"Crimson",shade:"#e32636",essential:false,summary:"The Avengers face a threat created during an attempt to protect the world.",characters:["Tony Stark","Steve Rogers","Thor","Bruce Banner","Natasha Romanoff","Clint Barton","Wanda Maximoff","Vision"]},
+ {id:13,title:"Ant-Man",year:2015,color:"Emerald",shade:"#24b879",essential:false,summary:"Scott Lang discovers a suit that allows him to change size and enters a new world of science and adventure.",characters:["Scott Lang","Hope van Dyne","Hank Pym"]},
+ {id:14,title:"Captain America: Civil War",year:2016,color:"Crimson",shade:"#e32636",essential:false,summary:"A disagreement over responsibility divides the Avengers into opposing groups.",characters:["Steve Rogers","Tony Stark","Bucky Barnes","Sam Wilson","Natasha Romanoff","T'Challa","Peter Parker","Wanda Maximoff"]},
+ {id:15,title:"Black Widow",year:2021,color:"Mahogany",shade:"#9b563f",essential:false,summary:"Natasha confronts her past and reconnects with people from her earlier life.",characters:["Natasha Romanoff","Yelena Belova","Alexei Shostakov","Melina Vostokoff"]},
+ {id:16,title:"Black Panther",year:2018,color:"Onyx",shade:"#aab0b3",essential:false,summary:"T'Challa returns to Wakanda and faces a challenge to his throne and the nation's future.",characters:["T'Challa","Shuri","Okoye","M'Baku","Nakia","Erik Killmonger"]},
+ {id:17,title:"Spider-Man: Homecoming",year:2017,color:"Crimson",shade:"#e32636",essential:false,summary:"Peter Parker balances school life with his growing responsibilities as a young superhero.",characters:["Peter Parker","Tony Stark","Happy Hogan","Ned Leeds","Aunt May"]},
+ {id:18,title:"Doctor Strange",year:2016,color:"Violet",shade:"#9363e8",essential:false,summary:"A surgeon discovers the mystical arts and a reality beyond ordinary understanding.",characters:["Stephen Strange","Wong","Ancient One","Karl Mordo"]},
+ {id:19,title:"Thor: Ragnarok",year:2017,color:"Cobalt",shade:"#397be8",essential:false,summary:"Thor faces a major crisis that threatens Asgard and forces unexpected alliances.",characters:["Thor","Loki","Hulk","Valkyrie","Heimdall"]},
+ {id:20,title:"Ant-Man and the Wasp",year:2018,color:"Emerald",shade:"#24b879",essential:false,summary:"Scott Lang and Hope van Dyne explore the quantum realm during a dangerous mission.",characters:["Scott Lang","Hope van Dyne","Hank Pym","Janet van Dyne"]},
+ {id:21,title:"Avengers: Infinity War",year:2018,color:"Plum",shade:"#a33d83",essential:true,summary:"The Avengers and their allies confront Thanos as he pursues the Infinity Stones.",characters:["Tony Stark","Steve Rogers","Thor","Bruce Banner","Natasha Romanoff","Peter Parker","Doctor Strange","Wanda Maximoff","Vision","Thanos","Peter Quill","Gamora"]},
+ {id:22,title:"Avengers: Endgame",year:2019,color:"Plum",shade:"#a33d83",essential:true,summary:"The surviving heroes attempt to restore what was lost and face the consequences of their choices.",characters:["Tony Stark","Steve Rogers","Thor","Bruce Banner","Natasha Romanoff","Clint Barton","Scott Lang","Carol Danvers","Thanos"]},
+ {id:23,title:"Spider-Man: Far From Home",year:2019,color:"Crimson",shade:"#e32636",essential:false,summary:"Peter Parker takes a trip abroad while dealing with the legacy of a former mentor.",characters:["Peter Parker","Nick Fury","MJ","Ned Leeds","Happy Hogan"]},
+ {id:24,title:"Shang-Chi and the Legend of the Ten Rings",year:2021,color:"Tangerine",shade:"#f47b20",essential:false,summary:"Shang-Chi confronts his family history and the mysterious power of the Ten Rings.",characters:["Shang-Chi","Katy","Xu Wenwu","Xialing"]},
+ {id:25,title:"Eternals",year:2021,color:"Gold",shade:"#e8bd35",essential:false,summary:"An ancient group of beings reunites as a new threat emerges on Earth.",characters:["Sersi","Ikaris","Thena","Kingo","Phastos","Druig"]},
+ {id:26,title:"Doctor Strange in the Multiverse of Madness",year:2022,color:"Violet",shade:"#9363e8",essential:true,summary:"Doctor Strange travels through alternate realities and encounters dangerous possibilities.",characters:["Stephen Strange","Wong","Wanda Maximoff","America Chavez"]},
+ {id:27,title:"Black Panther: Wakanda Forever",year:2022,color:"Onyx",shade:"#aab0b3",essential:false,summary:"Wakanda faces a new challenge while its people navigate a changing future.",characters:["Shuri","Okoye","M'Baku","Nakia","Namor"]},
+ {id:28,title:"Ant-Man and the Wasp: Quantumania",year:2023,color:"Emerald",shade:"#24b879",essential:false,summary:"The Ant-Man family explores the Quantum Realm and encounters a powerful new enemy.",characters:["Scott Lang","Hope van Dyne","Cassie Lang","Kang"]},
+ {id:29,title:"Guardians of the Galaxy Vol. 3",year:2023,color:"Violet",shade:"#9363e8",essential:false,summary:"The Guardians embark on a mission that tests their friendship and their future.",characters:["Peter Quill","Gamora","Drax","Rocket","Groot","Nebula","Mantis"]},
+ {id:30,title:"The Marvels",year:2023,color:"Tangerine",shade:"#f47b20",essential:false,summary:"Three heroes discover their powers are linked and must work together.",characters:["Carol Danvers","Monica Rambeau","Kamala Khan"]},
+ {id:31,title:"Deadpool & Wolverine",year:2024,color:"Blood-Black",shade:"#700d19",essential:true,summary:"Deadpool and Wolverine become involved in a multiverse-spanning adventure.",characters:["Wade Wilson","Logan","Vanessa"]},
+ {id:32,title:"Captain America: Brave New World",year:2025,color:"Crimson",shade:"#e32636",essential:true,summary:"Sam Wilson steps further into the role of Captain America amid a major international crisis.",characters:["Sam Wilson","Joaquin Torres","Thaddeus Ross","Isaiah Bradley"]},
+ {id:33,title:"Thunderbolts*",year:2025,color:"Mahogany",shade:"#9b563f",essential:true,summary:"A team of complicated individuals is brought together for a dangerous mission.",characters:["Yelena Belova","Bucky Barnes","Red Guardian","Ghost","John Walker","Taskmaster","Bob"]},
+ {id:34,title:"The Fantastic Four: First Steps",year:2025,color:"Cobalt",shade:"#397be8",essential:true,summary:"Marvel's First Family faces a new challenge in a retro-futuristic world.",characters:["Reed Richards","Sue Storm","Johnny Storm","Ben Grimm"]},
+ {id:35,title:"Avengers: Doomsday",year:2026,color:"Blood-Black",shade:"#700d19",essential:true,summary:"The next Avengers event brings together heroes from across the multiverse. Details in this fan archive should be updated as official information becomes available.",characters:["Doctor Doom","Steve Rogers","Thor","Sam Wilson","Shang-Chi","Yelena Belova","Reed Richards"]}
+];
+
+/* =====================================================
+   CHARACTER DNA
+   Only the appearances supplied by the user are used.
+   X-Men films are included here as character-only
+   entries; they are NOT added to the MCU movie index.
+===================================================== */
+
+const characterGroups = [
+{
+ name:"AVENGERS & YOUNG AVENGERS",
+ subtitle:"MARVEL CINEMATIC UNIVERSE",
+ characters:[
+  {
+   name:"Peggy Carter",
+   actor:"Hayley Atwell",
+   role:"S.H.I.E.L.D. founder / Captain Carter",
+   films:[
+    ["Captain America: The First Avenger",2011],
+    ["Captain America: The Winter Soldier",2014],
+    ["Avengers: Age of Ultron",2015],
+    ["Ant-Man",2015],
+    ["Avengers: Endgame",2019],
+    ["Doctor Strange in the Multiverse of Madness",2022,"Earth-838's Captain Carter"]
+   ]
+  },
+  {
+   name:"Shang-Chi",
+   actor:"Simu Liu",
+   role:"Master of the Ten Rings",
+   films:[
+    ["Shang-Chi and the Legend of the Ten Rings",2021]
+   ]
+  },
+  {
+   name:"Cassie Lang",
+   actor:"Kathryn Newton",
+   role:"Stature",
+   note:"This list records Kathryn Newton's appearance. Cassie previously appeared as a child and teenager, played by different actresses, in Ant-Man, Ant-Man and the Wasp and Avengers: Endgame.",
+   films:[
+    ["Ant-Man and the Wasp: Quantumania",2023]
+   ]
+  },
+  {
+   name:"Joaquin Torres / Falcon",
+   actor:"Danny Ramirez",
+   role:"Falcon",
+   note:"His character debuted in the Disney+ series The Falcon and the Winter Soldier. The film appearance listed here is Captain America: Brave New World.",
+   films:[
+    ["Captain America: Brave New World",2025]
+   ]
+  }
+ ]
+},
+{
+ name:"FANTASTIC FOUR",
+ subtitle:"MARVEL'S FIRST FAMILY",
+ characters:[
+  {
+   name:"Reed Richards / Mister Fantastic",
+   actor:"Pedro Pascal",
+   role:"Mister Fantastic",
+   films:[
+    ["The Fantastic Four: First Steps",2025]
+   ]
+  },
+  {
+   name:"Sue Storm / Invisible Woman",
+   actor:"Vanessa Kirby",
+   role:"Invisible Woman",
+   films:[
+    ["The Fantastic Four: First Steps",2025]
+   ]
+  },
+  {
+   name:"Johnny Storm / Human Torch",
+   actor:"Joseph Quinn",
+   role:"Human Torch",
+   films:[
+    ["The Fantastic Four: First Steps",2025]
+   ]
+  },
+  {
+   name:"Ben Grimm / The Thing",
+   actor:"Ebon Moss-Bachrach",
+   role:"The Thing",
+   films:[
+    ["The Fantastic Four: First Steps",2025]
+   ]
+  }
+ ]
+},
+{
+ name:"THUNDERBOLTS",
+ subtitle:"THE NEW TEAM",
+ characters:[
+  {
+   name:"Yelena Belova",
+   actor:"Florence Pugh",
+   role:"Black Widow",
+   films:[
+    ["Black Widow",2021],
+    ["Thunderbolts*",2025]
+   ]
+  },
+  {
+   name:"Bucky Barnes / Winter Soldier",
+   actor:"Sebastian Stan",
+   role:"Winter Soldier",
+   films:[
+    ["Captain America: The First Avenger",2011],
+    ["Captain America: The Winter Soldier",2014],
+    ["Ant-Man",2015,"Post-credits appearance"],
+    ["Captain America: Civil War",2016],
+    ["Black Panther",2018,"Post-credits appearance"],
+    ["Avengers: Infinity War",2018],
+    ["Avengers: Endgame",2019],
+    ["Captain America: Brave New World",2025,"Cameo"],
+    ["Thunderbolts*",2025]
+   ]
+  },
+  {
+   name:"John Walker / U.S. Agent",
+   actor:"Wyatt Russell",
+   role:"U.S. Agent",
+   note:"He debuted in the Disney+ series The Falcon and the Winter Soldier.",
+   films:[
+    ["Thunderbolts*",2025]
+   ]
+  },
+  {
+   name:"Alexei Shostakov / Red Guardian",
+   actor:"David Harbour",
+   role:"Red Guardian",
+   films:[
+    ["Black Widow",2021],
+    ["Thunderbolts*",2025]
+   ]
+  },
+  {
+   name:"Ava Starr / Ghost",
+   actor:"Hannah John-Kamen",
+   role:"Ghost",
+   films:[
+    ["Ant-Man and the Wasp",2018],
+    ["Thunderbolts*",2025]
+   ]
+  },
+  {
+   name:"Bob Reynolds / Sentry",
+   actor:"Lewis Pullman",
+   role:"Sentry",
+   films:[
+    ["Thunderbolts*",2025]
+   ]
+  }
+ ]
+},
+{
+ name:"WAKANDA & TALOKAN",
+ subtitle:"THE KINGDOMS OF THE HIDDEN WORLD",
+ characters:[
+  {
+   name:"Shuri / Black Panther",
+   actor:"Letitia Wright",
+   role:"Black Panther",
+   films:[
+    ["Black Panther",2018],
+    ["Avengers: Infinity War",2018],
+    ["Avengers: Endgame",2019],
+    ["Black Panther: Wakanda Forever",2022]
+   ]
+  },
+  {
+   name:"M'Baku",
+   actor:"Winston Duke",
+   role:"Jabari leader",
+   films:[
+    ["Black Panther",2018],
+    ["Avengers: Infinity War",2018],
+    ["Avengers: Endgame",2019],
+    ["Black Panther: Wakanda Forever",2022]
+   ]
+  },
+  {
+   name:"Namor",
+   actor:"Tenoch Huerta Mejía",
+   role:"Talokan ruler",
+   films:[
+    ["Black Panther: Wakanda Forever",2022]
+   ]
+  },
+  {
+   name:"Namora",
+   actor:"Mabel Cadena",
+   role:"Talokan warrior",
+   films:[
+    ["Black Panther: Wakanda Forever",2022]
+   ]
+  }
+ ]
+},
+{
+ name:"X-MEN",
+ subtitle:"THE FOX X-MEN FILM UNIVERSE",
+ characters:[
+  {
+   name:"Charles Xavier / Professor X",
+   actor:"Patrick Stewart",
+   role:"Professor X",
+   films:[
+    ["X-Men",2000],
+    ["X2: X-Men United",2003],
+    ["X-Men: The Last Stand",2006],
+    ["X-Men Origins: Wolverine",2009,"Cameo"],
+    ["The Wolverine",2013,"Mid-credits appearance"],
+    ["X-Men: Days of Future Past",2014],
+    ["Logan",2017],
+    ["Doctor Strange in the Multiverse of Madness",2022,"Earth-838's Professor X"]
+   ]
+  },
+  {
+   name:"Erik Lehnsherr / Magneto",
+   actor:"Ian McKellen",
+   role:"Magneto",
+   films:[
+    ["X-Men",2000],
+    ["X2: X-Men United",2003],
+    ["X-Men: The Last Stand",2006],
+    ["The Wolverine",2013,"Mid-credits appearance"],
+    ["X-Men: Days of Future Past",2014]
+   ]
+  },
+  {
+   name:"Scott Summers / Cyclops",
+   actor:"James Marsden",
+   role:"Cyclops",
+   films:[
+    ["X-Men",2000],
+    ["X2: X-Men United",2003],
+    ["X-Men: The Last Stand",2006],
+    ["X-Men: Days of Future Past",2014,"Cameo"]
+   ]
+  },
+  {
+   name:"Hank McCoy / Beast",
+   actor:"Kelsey Grammer",
+   role:"Beast",
+   films:[
+    ["X-Men: The Last Stand",2006],
+    ["X-Men: Days of Future Past",2014,"Cameo"],
+    ["The Marvels",2023,"Mid-credits appearance"]
+   ]
+  },
+  {
+   name:"Kurt Wagner / Nightcrawler",
+   actor:"Alan Cumming",
+   role:"Nightcrawler",
+   films:[
+    ["X2: X-Men United",2003]
+   ]
+  },
+  {
+   name:"Raven Darkholme / Mystique",
+   actor:"Rebecca Romijn",
+   role:"Mystique",
+   films:[
+    ["X-Men",2000],
+    ["X2: X-Men United",2003],
+    ["X-Men: The Last Stand",2006],
+    ["X-Men: First Class",2011,"Cameo"]
+   ]
+  },
+  {
+   name:"Remy LeBeau / Gambit",
+   actor:"Channing Tatum",
+   role:"Gambit",
+   films:[
+    ["Deadpool & Wolverine",2024]
+   ]
+  }
+ ]
+}
+];
+
+/* Separate appearance records for X-Men films that are
+   not part of the 35-film MCU database. */
+const extraFilmColors = {
+ "X-Men":"#397be8",
+ "X2: X-Men United":"#397be8",
+ "X-Men: The Last Stand":"#397be8",
+ "X-Men Origins: Wolverine":"#9b563f",
+ "The Wolverine":"#9b563f",
+ "X-Men: Days of Future Past":"#9363e8",
+ "Logan":"#aab0b3",
+ "X-Men: First Class":"#e8bd35"
+};
+
+const STORAGE_KEY="doomsday_dna_watched_v1";
+let watched=[];
+
+try{
+ const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+ watched=Array.isArray(saved)?saved.filter(Number.isInteger):[];
+}catch(error){
+ watched=[];
+}
+
+let selectedMovie=movies[0];
+let scrollLocked=false;
+let lockedTimelineProgress=0;
+
+const $=id=>document.getElementById(id);
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+/* =====================================================
+   MOVIE DATABASE AND WATCH PROGRESS
+===================================================== */
+
+function updateStats(){
+ $("totalMovies").textContent=movies.length;
+ $("watchedCount").textContent=watched.length;
+ $("totalPoints").textContent=watched.length*100;
+}
+
+function renderDNA(){
+ const track=$("dnaTrack");
+ track.innerHTML='<div class="dna-line"></div>';
+
+ movies.forEach(movie=>{
+  const node=document.createElement("button");
+  node.type="button";
+  node.className="dna-node";
+  node.style.setProperty("--node-color",movie.shade);
+  node.innerHTML=`
+   <span class="stem"></span>
+   <span class="node-label">
+    <span class="node-year">${movie.year}</span>
+    ${escapeHTML(movie.title)}
+   </span>`;
+  node.setAttribute("aria-label","Select "+movie.title);
+  node.addEventListener("click",()=>{
+   selectMovie(movie.id);
+   $("movies").scrollIntoView({behavior:"smooth"});
+  });
+  track.appendChild(node);
+ });
+}
+
+function renderMovieList(){
+ const query=$("movieSearch").value.toLowerCase().trim();
+ const filter=$("movieFilter").value;
+ const container=$("movieItems");
+ container.innerHTML="";
+
+ const filtered=movies.filter(movie=>{
+  const match=movie.title.toLowerCase().includes(query);
+  const isWatched=watched.includes(movie.id);
+  const filterMatch=
+   filter==="all"||
+   (filter==="essential"&&movie.essential)||
+   (filter==="watched"&&isWatched)||
+   (filter==="unwatched"&&!isWatched);
+  return match&&filterMatch;
+ });
+
+ filtered.forEach(movie=>{
+  const item=document.createElement("div");
+  item.className="movie-item"+(selectedMovie.id===movie.id?" selected":"");
+  item.innerHTML=`
+   <i class="color-dot" style="background:${movie.shade}"></i>
+   <div>
+    <span>${escapeHTML(movie.title)}</span>
+    <small>${movie.year} · ${movie.color} ${movie.essential?"· ESSENTIAL":""}</small>
+   </div>`;
+  item.addEventListener("click",()=>selectMovie(movie.id));
+  container.appendChild(item);
+ });
+
+ if(!filtered.length){
+  container.innerHTML='<p class="character-empty">No matching movies found.</p>';
+ }
+}
+
+function selectMovie(id){
+ selectedMovie=movies.find(m=>m.id===id)||movies[0];
+ const movie=selectedMovie;
+
+ $("movieDetail").innerHTML=`
+  <div class="category" style="color:${movie.shade}">
+   ${movie.color.toUpperCase()} DNA / ${movie.year}
+  </div>
+  <h2>${escapeHTML(movie.title)}</h2>
+  <p>${escapeHTML(movie.summary)}</p>
+  <div class="detail-meta">
+   <span class="pill">${movie.year}</span>
+   <span class="pill">${movie.color}</span>
+   <span class="pill">${movie.essential?"ESSENTIAL WATCH":"ADDITIONAL WATCH"}</span>
+  </div>
+  <p><strong>Characters:</strong> ${movie.characters.map(escapeHTML).join(", ")}</p>
+  <label class="watched">
+   <input type="checkbox" id="watchedToggle" ${watched.includes(movie.id)?"checked":""}>
+   Mark this movie as watched (+100 points)
+  </label>`;
+
+ $("watchedToggle").addEventListener("change",event=>{
+  if(event.target.checked&&!watched.includes(movie.id)){
+   watched.push(movie.id);
+  }
+  if(!event.target.checked){
+   watched=watched.filter(x=>x!==movie.id);
+  }
+
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(watched));
+  updateStats();
+  renderMovieList();
+ });
+
+ renderMovieList();
+
+ document.querySelectorAll(".dna-node").forEach((node,index)=>{
+  node.classList.toggle("active",movies[index].id===id);
+ });
+}
+
+/* =====================================================
+   CHARACTER DNA RENDERER
+===================================================== */
+
+function getFilmColor(title){
+ const mcuMovie=movies.find(movie=>movie.title===title);
+ if(mcuMovie)return mcuMovie.shade;
+ return extraFilmColors[title]||"#aab0b3";
+}
+
+function getFilmYear(title,fallbackYear){
+ const mcuMovie=movies.find(movie=>movie.title===title);
+ return mcuMovie?mcuMovie.year:fallbackYear;
+}
+
+function renderCharacters(){
+ const query=$("characterSearch").value.toLowerCase().trim();
+ const container=$("characterList");
+ container.innerHTML="";
+
+ let totalVisible=0;
+
+ characterGroups.forEach(group=>{
+  const matchingCharacters=group.characters.filter(character=>{
+   const searchable=[
+    character.name,
+    character.actor,
+    character.role,
+    group.name,
+    character.note||"",
+    ...character.films.map(f=>f[0]),
+    ...character.films.map(f=>f[2]||"")
+   ].join(" ").toLowerCase();
+
+   return searchable.includes(query);
+  });
+
+  if(!matchingCharacters.length)return;
+
+  totalVisible+=matchingCharacters.length;
+
+  const groupElement=document.createElement("section");
+  groupElement.className="character-group";
+  groupElement.innerHTML=`
+   <div class="character-group-heading">
+    <h3>${escapeHTML(group.name)}</h3>
+    <small>${escapeHTML(group.subtitle)}</small>
+   </div>`;
+
+  matchingCharacters.forEach(character=>{
+   const row=document.createElement("article");
+   row.className="character-row";
+
+   row.innerHTML=`
+    <div class="character-top">
+     <div>
+      <div class="character-name">${escapeHTML(character.name)}</div>
+      <span class="character-actor">ACTOR: ${escapeHTML(character.actor)}</span>
+     </div>
+     <span class="character-role">
+      ${escapeHTML(character.role)}<br>
+      ${character.films.length} LISTED FILM APPEARANCES
+     </span>
+    </div>
+    ${character.note?`<p class="character-note">${escapeHTML(character.note)}</p>`:""}
+    <div class="character-track"></div>`;
+
+   const track=row.querySelector(".character-track");
+
+   /* Sort only this character's supplied films by year.
+      Never create dots for films they are not listed in. */
+   const sortedFilms=[...character.films].sort((a,b)=>{
+    return a[1]-b[1];
+   });
+
+   sortedFilms.forEach(film=>{
+    const title=film[0];
+    const year=film[1];
+    const note=film[2]||"";
+    const color=getFilmColor(title);
+
+    const node=document.createElement("div");
+    node.className="character-film";
+    node.innerHTML=`
+     <i class="point" style="--node-color:${color}"></i>
+     <span class="film-year">${year}</span>
+     <span class="film-title">${escapeHTML(title)}</span>
+     ${note?`<span class="film-note">${escapeHTML(note)}</span>`:""}`;
+
+    node.title=title+(note?" — "+note:"");
+    track.appendChild(node);
+   });
+
+   groupElement.appendChild(row);
+  });
+
+  container.appendChild(groupElement);
+ });
+
+ if(!totalVisible){
+  container.innerHTML='<p class="character-empty">No matching characters found.</p>';
+ }
+}
+
+/* =====================================================
+   MOVIE DNA COLOUR LEGEND
+===================================================== */
+
+function renderLegend(){
+ const colors=[
+  ["Crimson","#e32636"],
+  ["Tangerine","#f47b20"],
+  ["Gold","#e8bd35"],
+  ["Emerald","#24b879"],
+  ["Cobalt","#397be8"],
+  ["Violet","#9363e8"],
+  ["Mahogany","#9b563f"],
+  ["Onyx","#aab0b3"],
+  ["Plum","#a33d83"],
+  ["Blood-Black","#700d19"]
+ ];
+
+ $("legend").innerHTML=colors.map(([name,color])=>
+  `<span><i style="background:${color}"></i>${name}</span>`
+ ).join("");
+}
+
+/* =====================================================
+   MOVIE DNA SCROLL ANIMATION
+===================================================== */
+
+function getTimelineProgress(){
+ const shell=$("timelineShell");
+ const rect=shell.getBoundingClientRect();
+
+ return Math.max(0,Math.min(1,
+  (window.innerHeight-rect.top)/(shell.offsetHeight+window.innerHeight)
+ ));
+}
+
+function updateScrollTimeline(){
+ if(scrollLocked){
+  applyTimelineProgress(lockedTimelineProgress);
+  return;
+ }
+
+ applyTimelineProgress(getTimelineProgress());
+}
+
+function applyTimelineProgress(progress){
+ const shell=$("timelineShell");
+ const track=$("dnaTrack");
+
+ const maxShift=Math.max(0,track.scrollWidth-shell.clientWidth);
+ track.style.transform=`translateX(${-maxShift*progress}px)`;
+
+ $("timelineProgress").style.width=(progress*100)+"%";
+
+ const activeIndex=Math.min(
+  movies.length-1,
+  Math.floor(progress*movies.length)
+ );
+
+ document.querySelectorAll(".dna-node").forEach((node,index)=>{
+  node.classList.toggle("active",index===activeIndex);
+ });
+}
+
+/* =====================================================
+   SCROLL LOCK
+   Click once: freeze page scrolling.
+   Click again: restore normal scrolling.
+===================================================== */
+
+function setScrollLock(shouldLock){
+ if(shouldLock===scrollLocked)return;
+
+ if(shouldLock){
+  lockedTimelineProgress=getTimelineProgress();
+  scrollLocked=true;
+  document.body.classList.add("scroll-locked");
+
+  $("scrollLockButton").classList.add("locked");
+  $("scrollLockButton").setAttribute("aria-pressed","true");
+  $("scrollLockLabel").textContent="UNLOCK SCROLL";
+  $("scrollLockStatus").textContent="SCROLL LOCK: ON";
+  $("timelineHint").textContent="SCROLL LOCKED — CLICK UNLOCK SCROLL TO CONTINUE";
+ }else{
+  scrollLocked=false;
+  document.body.classList.remove("scroll-locked");
+
+  $("scrollLockButton").classList.remove("locked");
+  $("scrollLockButton").setAttribute("aria-pressed","false");
+  $("scrollLockLabel").textContent="LOCK SCROLL";
+  $("scrollLockStatus").textContent="SCROLL LOCK: OFF";
+  $("timelineHint").textContent="SCROLL DOWN TO TRAVEL THROUGH THE MULTIVERSE ↓";
+
+  updateScrollTimeline();
+ }
+}
+
+/* =====================================================
+   EVENT LISTENERS
+===================================================== */
+
+$("movieSearch").addEventListener("input",renderMovieList);
+$("movieFilter").addEventListener("change",renderMovieList);
+$("characterSearch").addEventListener("input",renderCharacters);
+
+$("scrollLockButton").addEventListener("click",()=>{
+ setScrollLock(!scrollLocked);
+});
+
+window.addEventListener("scroll",updateScrollTimeline,{passive:true});
+window.addEventListener("resize",updateScrollTimeline);
+
+/* Escape key also unlocks scrolling */
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape"&&scrollLocked){
+  setScrollLock(false);
+ }
+});
+
+/* =====================================================
+   INITIALIZE
+===================================================== */
+
+renderDNA();
+renderLegend();
+renderMovieList();
+renderCharacters();
+updateStats();
+selectMovie(movies[0].id);
+
+requestAnimationFrame(updateScrollTimeline);
+</script>
+
+<script src="doomsday-pro.js"></script>
+</body>
+</html>

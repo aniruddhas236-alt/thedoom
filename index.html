@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050706">
+    <meta property="og:title" content="DOOMSDAY — The Multiverse Archive">
+    <meta property="og:image" content="images/doomsday-logo.jpg">
+    <meta name="description" content="An unofficial Avengers: Doomsday fan archive exploring its cast, characters, comics history and connected Marvel stories.">
+
+    <title>DOOMSDAY — The Multiverse Archive</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="doomsday-pro.css">
+
+    <!-- Scripts execute after HTML parsing, in this exact order -->
+    <script src="cast-data.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="doomsday-pro.js" defer></script>
+</head>
+
+<body class="doom-locked">
+
+    <div class="pro-progress"></div>
+    <!-- INTRO COUNTDOWN -->
+    <div class="intro" id="intro" role="dialog" aria-label="Countdown to Avengers: Doomsday">
+        <div class="intro-ring"></div>
+        <div class="intro-inner">
+            <p class="intro-kicker">AVENGERS: DOOMSDAY · INDIA RELEASE</p>
+            <p class="intro-date">17 December 2026, 9:00 AM IST</p>
+            <div class="intro-count" id="introCount" role="timer">
+                <div><span data-i="d">00</span><small>DAYS</small></div>
+                <div><span data-i="h">00</span><small>HOURS</small></div>
+                <div><span data-i="m">00</span><small>MINUTES</small></div>
+                <div><span data-i="s">00</span><small>SECONDS</small></div>
+            </div>
+            <p class="intro-live" id="introLive">IT'S DOOMSDAY</p>
+            <div class="intro-actions">
+                <button type="button" class="pro-btn" id="introSound" aria-pressed="false">Turn sound on</button>
+                <button type="button" class="pro-btn solid" id="introEnter">Enter the archive</button>
+            </div>
+            <p class="intro-hint">Browsers need a click before they can play sound.</p>
+        </div>
+    </div>
+
+    <div class="pro-bar top"></div><div class="pro-bar bottom"></div>
+    <div class="cursor-glow"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <div class="loader-symbol">D</div>
+        <p>REALITY IS COLLAPSING</p>
+        <div class="loader-line">
+            <span></span>
+        </div>
+    </div>
+
+    <main id="main">
+
+        <!-- NAVIGATION -->
+        <header class="topbar">
+
+            <a href="#hero" class="brand">
+                D<span>.</span>
+            </a>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                MULTIVERSE ARCHIVE
+            </div>
+
+            <div class="pro-actions">
+                <a class="pro-btn ghost" data-trailer><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Trailer</span></a>
+                <a class="pro-btn solid" data-tickets>Book tickets</a>
+                <button class="sound-button" id="soundButton" type="button">SOUND: OFF</button>
+            </div>
+
+        </header>
+
+        <!-- LANDING SCREEN -->
+        <section class="hero" id="hero">
+
+            <div class="hero-grid"></div>
+            <div class="hero-vignette"></div>
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span></span>
+                    THE NEXT CHAPTER BEGINS
+                    <span></span>
+                </div>
+
+                <div class="mask-container">
+
+                    <div class="mask-glow"></div>
+
+                    <img
+                        src="images/doom-mask.png"
+                        alt="Doctor Doom artwork"
+                        class="doom-mask"
+                        id="doomMask"
+                        onerror="this.style.display='none';document.getElementById('maskFallback').style.display='flex';"
+                    >
+
+                    <div
+                        class="mask-fallback"
+                        id="maskFallback"
+                        style="display:none;"
+                    >
+                        <span>DOOM</span>
+                        <small>THE IRON WILL</small>
+                    </div>
+
+                </div>
+
+                <div class="title-container">
+
+                    <p class="title-small">
+                        MARVEL MULTIVERSE EVENT
+                    </p>
+
+                    <div class="official-logo-container">
+
+                        <img
+                            src="images/doomsday-logo.jpg"
+                            alt="Avengers Doomsday logo artwork"
+                            class="official-logo"
+                            id="officialLogo"
+                            onerror="this.style.display='none';document.getElementById('titleFallback').style.display='block';"
+                        >
+
+                        <h1
+                            class="main-title"
+                            id="titleFallback"
+                            style="display:none;"
+                        >
+                            AVENGERS
+                            <span>DOOMSDAY</span>
+                        </h1>
+
+                    </div>
+
+                    <div class="title-line"></div>
+
+                    <p class="tagline">
+                        THE MULTIVERSE WILL NEVER BE THE SAME.
+                    </p>
+
+                </div>
+
+                <!-- MAIN ENTRY BUTTON -->
+                <button
+                    class="enter-button"
+                    id="enterButton"
+                    type="button"
+                >
+                    <span>IT'S DOOMSDAY</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <div class="pro-dock" aria-label="Countdown to release">
+                    <div class="pro-dock-head">
+                        <span>DOOMSDAY BEGINS <b data-region-label></b></span>
+                        <span class="pro-toggle" role="group" aria-label="Release region">
+                            <button type="button" data-region="india" aria-pressed="true">INDIA</button>
+                            <button type="button" data-region="worldwide" aria-pressed="false">WORLD</button>
+                        </span>
+                    </div>
+                    <div class="pro-count" role="timer">
+                        <div class="pro-unit"><span class="pro-num" data-unit="d">00</span><span class="pro-lab">DAYS</span></div>
+                        <div class="pro-unit"><span class="pro-num" data-unit="h">00</span><span class="pro-lab">HOURS</span></div>
+                        <div class="pro-unit"><span class="pro-num" data-unit="m">00</span><span class="pro-lab">MINUTES</span></div>
+                        <div class="pro-unit"><span class="pro-num" data-unit="s">00</span><span class="pro-lab">SECONDS</span></div>
+                    </div>
+                    <div class="pro-live">NOW IN CINEMAS</div>
+                    <div class="pro-dock-cta">
+                        <a class="pro-btn ghost" data-trailer><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Watch trailer</span></a>
+                        <a class="pro-btn solid" data-tickets>Book on BookMyShow</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="corner-label left">
+                EARTH-616 / CLASSIFIED
+            </div>
+
+            <div class="corner-label right">
+                FILE NO. 001
+            </div>
+
+        </section>
+
+        <!-- ARCHIVE CONTENT -->
+        <div id="archiveContent" class="archive-content">
+
+
+            <section class="pro-release pro-reveal" id="release">
+                <div class="pro-release-hero">
+                    <div class="pro-poster"><img src="images/doomsday-logo.jpg" alt="Avengers: Doomsday key art"></div>
+                    <div class="pro-copy">
+                        <span class="doom-label">RELEASE FILE</span>
+                        <h2>Avengers: Doomsday</h2>
+                        <p>Directed by Anthony and Joe Russo, with Robert Downey Jr. as Victor von Doom. Indian audiences see it a day before the US.</p>
+                        <div class="pro-facts">
+                            <div class="pro-fact"><small>INDIA RELEASE</small><strong>17 December 2026</strong></div>
+                            <div class="pro-fact"><small>WORLDWIDE</small><strong>18 December 2026</strong></div>
+                            <div class="pro-fact"><small>DIRECTORS</small><strong>Anthony and Joe Russo</strong></div>
+                            <div class="pro-fact"><small>INDIA LANGUAGES</small><strong>English, Hindi, Tamil, Telugu, Kannada, Malayalam</strong></div>
+                        </div>
+                        <div class="pro-dock" style="margin:0 0 20px;animation:none">
+                            <div class="pro-dock-head"><span>COUNTDOWN <b data-region-label></b></span>
+                                <span class="pro-toggle" role="group" aria-label="Release region"><button type="button" data-region="india" aria-pressed="true">INDIA</button><button type="button" data-region="worldwide" aria-pressed="false">WORLD</button></span></div>
+                            <div class="pro-count" role="timer">
+                                <div class="pro-unit"><span class="pro-num" data-unit="d">00</span><span class="pro-lab">DAYS</span></div>
+                                <div class="pro-unit"><span class="pro-num" data-unit="h">00</span><span class="pro-lab">HRS</span></div>
+                                <div class="pro-unit"><span class="pro-num" data-unit="m">00</span><span class="pro-lab">MIN</span></div>
+                                <div class="pro-unit"><span class="pro-num" data-unit="s">00</span><span class="pro-lab">SEC</span></div>
+                            </div>
+                            <div class="pro-live">NOW IN CINEMAS</div>
+                        </div>
+                        <div class="pro-cta-row">
+                            <a class="pro-btn ghost" data-trailer><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z"/></svg><span>Watch final trailer</span></a>
+                            <a class="pro-btn solid" data-tickets>Book on BookMyShow</a>
+                            <a class="pro-btn ghost" href="watch-guide.html"><span>Prepare: watch guide</span></a>
+                        </div>
+                        <p class="pro-note">Show times and prices vary by city and format. The ticket link opens the BookMyShow listing; pick your city there. Dates follow announced schedules and can change.</p>
+                    </div>
+                </div>
+                <div class="pro-road">
+                    <div class="pro-step"><b>JULY 2026</b><span>Endgame Encore and Infinity Vision pre-sales open.</span></div>
+                    <div class="pro-step"><b>NOVEMBER 2026</b><span>Final trailer lands. Indian advance booking opens on BookMyShow.</span></div>
+                    <div class="pro-step next"><b>17 DECEMBER</b><span>Doomsday opens in India, with shows from midnight.</span></div>
+                    <div class="pro-step"><b>18 DECEMBER</b><span>Worldwide release begins.</span></div>
+                </div>
+            </section>
+
+            <!-- MAIN ARCHIVE -->
+            <section class="archive" id="archive">
+
+                <div class="archive-heading">
+
+                    <span class="section-number">
+                        01 / THE ARCHIVE
+                    </span>
+
+                    <h2>
+                        KNOW WHAT <span>COMES NEXT.</span>
+                    </h2>
+
+                    <p>
+                        Explore the heroes, enemies, histories and realities
+                        connected to the coming multiversal conflict.
+                    </p>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <!-- DOCTOR DOOM -->
+                    <a href="#doom" class="archive-card doom-card">
+
+                        <div class="card-number">01</div>
+
+                        <div
+                            class="card-image doom-image"
+                            style="background-image:linear-gradient(transparent,#101712),url('images/doom-mask.png');"
+                        ></div>
+
+                        <div class="card-info">
+                            <span>THE ENEMY</span>
+                            <h3>DOCTOR DOOM</h3>
+                            <p>Discover the man behind the mask.</p>
+                            <b>EXPLORE →</b>
+                        </div>
+
+                    </a>
+
+                    <!-- AVENGERS -->
+                    <a href="#avengers" class="archive-card">
+
+                        <div class="card-number">02</div>
+
+                        <div
+                            class="card-image avengers-image"
+                            style="background-image:linear-gradient(transparent,#101712),url('images/avengers.jpg');"
+                        ></div>
+
+                        <div class="card-info">
+                            <span>EARTH'S MIGHTIEST</span>
+                            <h3>THE AVENGERS</h3>
+                            <p>Meet the heroes of the multiverse.</p>
+                            <b>EXPLORE →</b>
+                        </div>
+
+                    </a>
+
+                    <!-- FANTASTIC FOUR -->
+                    <a href="#fantastic" class="archive-card">
+
+                        <div class="card-number">03</div>
+
+                        <div
+                            class="card-image fantastic-image"
+                            style="background-image:linear-gradient(transparent,#101712),url('images/fantastic-four.jpg');"
+                        ></div>
+
+                        <div class="card-info">
+                            <span>THE FIRST FAMILY</span>
+                            <h3>FANTASTIC FOUR</h3>
+                            <p>Understand their connection to Doom.</p>
+                            <b>EXPLORE →</b>
+                        </div>
+
+                    </a>
+
+                    <!-- MULTIVERSE -->
+                    <a href="#multiverse" class="archive-card">
+
+                        <div class="card-number">04</div>
+
+                        <div
+                            class="card-image multiverse-image"
+                            style="background-image:linear-gradient(transparent,#101712),url('images/multiverse.jpg');"
+                        ></div>
+
+                        <div class="card-info">
+                            <span>INFINITE REALITIES</span>
+                            <h3>MULTIVERSE</h3>
+                            <p>Explore the connected realities.</p>
+                            <b>EXPLORE →</b>
+                        </div>
+
+                    </a>
+
+                    <!-- WATCH GUIDE -->
+                    <a href="watch-guide.html" class="archive-card">
+                        <div class="card-number">05</div>
+                        <div class="card-image" style="background:radial-gradient(circle at 30% 30%,#5a1a22,#080d0b 70%);"></div>
+                        <div class="card-info">
+                            <span>THE MCU DNA</span>
+                            <h3>WATCH GUIDE</h3>
+                            <p>Movies, timelines and character DNA before release.</p>
+                            <b>OPEN GUIDE →</b>
+                        </div>
+                    </a>
+
+                    <!-- CAST DATABASE -->
+                    <a href="#cast" class="archive-card">
+
+                        <div class="card-number">06</div>
+
+                        <div
+                            class="card-image"
+                            style="background:radial-gradient(circle at center,#244b36,#080d0b);"
+                        ></div>
+
+                        <div class="card-info">
+                            <span>CHARACTER DATABASE</span>
+                            <h3>THE CAST</h3>
+                            <p>Explore the actors and characters.</p>
+                            <b>OPEN DATABASE →</b>
+                        </div>
+
+                    </a>
+
+                </div>
+
+                <footer>
+                    <span>DOOMSDAY — THE MULTIVERSE ARCHIVE</span>
+                    <span>AN UNOFFICIAL FAN PROJECT</span>
+                </footer>
+                <div class="pro-foot"><a data-trailer>TRAILER</a><a data-tickets>BOOKMYSHOW</a><a href="watch-guide.html">WATCH GUIDE</a></div>
+
+            </section>
+
+            <!-- DOCTOR DOOM -->
+            <section class="detail-section" id="doom">
+
+                <span>CLASSIFIED FILE 001</span>
+
+                <h2>DOCTOR DOOM</h2>
+
+                <p>
+                    Victor von Doom is one of Marvel Comics' most formidable
+                    villains: a ruler, scientific genius and powerful sorcerer.
+                    His rivalry with Reed Richards is central to his comic-book history.
+                </p>
+
+                <div class="detail-content">
+
+                    <div class="doom-panel">
+                        <span class="doom-label">FILM CONFIRMATION</span>
+
+                        <h3>Robert Downey Jr. as Victor von Doom</h3>
+
+                        <p>
+                            Marvel and Disney have announced Robert Downey Jr.
+                            in the role of Victor von Doom. This is a different
+                            character from his earlier MCU role as Tony Stark.
+                        </p>
+                    </div>
+
+                    <div class="doom-panel">
+                        <span class="doom-label">COMICS BACKGROUND</span>
+
+                        <p>
+                            In Marvel Comics, Doom is associated with Latveria,
+                            advanced technology, armour, sorcery and a long-running
+                            rivalry with Reed Richards.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- AVENGERS -->
+            <section class="detail-section" id="avengers">
+
+                <span>CLASSIFIED FILE 002</span>
+
+                <h2>THE AVENGERS</h2>
+
+                <p>
+                    A team of heroes whose members have changed across different
+                    eras of the Marvel Cinematic Universe.
+                </p>
+
+                <div class="detail-content">
+
+                    <div class="doom-panel">
+                        <span class="doom-label">IMPORTANT CONNECTIONS</span>
+
+                        <p>
+                            Steve Rogers, Thor, Sam Wilson, Scott Lang and other
+                            returning characters connect different periods of
+                            the MCU story.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- FANTASTIC FOUR -->
+            <section class="detail-section" id="fantastic">
+
+                <span>CLASSIFIED FILE 003</span>
+
+                <h2>FANTASTIC FOUR</h2>
+
+                <p>
+                    Reed Richards, Sue Storm, Johnny Storm and Ben Grimm are
+                    Marvel's famous first family of superheroes.
+                </p>
+
+                <div class="detail-content">
+
+                    <div class="doom-panel">
+                        <span class="doom-label">COMICS CONNECTION</span>
+
+                        <p>
+                            Doctor Doom and Reed Richards share one of Marvel
+                            Comics' most famous rivalries. Their scientific
+                            ambitions and very different worldviews have
+                            repeatedly brought them into conflict.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- MULTIVERSE -->
+            <section class="detail-section" id="multiverse">
+
+                <span>CLASSIFIED FILE 004</span>
+
+                <h2>THE MULTIVERSE</h2>
+
+                <p>
+                    Multiple realities, different versions of familiar
+                    characters and worlds with their own histories.
+                </p>
+
+            </section>
+
+            <!-- CAST DATABASE -->
+            <section class="detail-section" id="cast">
+
+                <span>CLASSIFIED DATABASE 005</span>
+
+                <h2>THE CAST</h2>
+
+                <p>
+                    A reference list of announced actors and their reported
+                    characters. Open a profile to read the character's
+                    established background.
+                </p>
+
+                <div class="detail-content">
+
+                    <div class="doom-panel">
+                        <span class="doom-label">HOW TO READ THIS DATABASE</span>
+
+                        <p>
+                            The actor and role pairings below come from
+                            Disney's published cast and character guide.
+                            Comic-book descriptions are background lore,
+                            not confirmation of the film's plot.
+                        </p>
+                    </div>
+
+                    <h3>DOCTOR DOOM</h3>
+
+                    <details class="doom-panel">
+                        <summary>Robert Downey Jr. — Victor von Doom / Doctor Doom</summary>
+                        <p>
+                            Film role: Victor von Doom. Comics background:
+                            the ruler of Latveria, a scientific genius and
+                            sorcerer, and a major rival of Reed Richards.
+                            His MCU role is separate from Tony Stark.
+                        </p>
+                    </details>
+
+                    <h3>AVENGERS AND ALLIES</h3>
+
+                    <details class="doom-panel">
+                        <summary>Chris Evans — Steve Rogers</summary>
+                        <p>
+                            Character background: the original MCU Captain
+                            America, known for leadership, courage and the
+                            super-soldier program.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Chris Hemsworth — Thor</summary>
+                        <p>
+                            Character background: the Asgardian hero associated
+                            with thunder, immense strength and the legacy of Asgard.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Anthony Mackie — Sam Wilson / Captain America</summary>
+                        <p>
+                            Character background: a former rescue pararescue
+                            airman who became Falcon and later took up the
+                            Captain America mantle.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Paul Rudd — Scott Lang / Ant-Man</summary>
+                        <p>
+                            Character background: a hero whose Ant-Man
+                            technology allows dramatic changes in size.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Tom Hiddleston — Loki</summary>
+                        <p>
+                            Character background: the Asgardian trickster,
+                            whose MCU story involves identity, family,
+                            time and the wider multiverse.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Hayley Atwell — Peggy Carter</summary>
+                        <p>
+                            Character background: a founding figure in
+                            the history of S.H.I.E.L.D. and an important
+                            part of Steve Rogers' story.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Simu Liu — Shang-Chi</summary>
+                        <p>
+                            Character background: a highly skilled martial
+                            artist connected to the Ten Rings.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Kathryn Newton — Cassie Lang</summary>
+                        <p>
+                            Character background: Scott Lang's daughter,
+                            who becomes a young superhero in the MCU.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Danny Ramirez — Joaquin Torres / Falcon</summary>
+                        <p>
+                            Character background: a U.S. Air Force officer
+                            and ally of Sam Wilson who takes on the Falcon
+                            identity.
+                        </p>
+                    </details>
+
+                    <h3>FANTASTIC FOUR</h3>
+
+                    <details class="doom-panel">
+                        <summary>Pedro Pascal — Reed Richards / Mister Fantastic</summary>
+                        <p>
+                            Character background: a brilliant scientist
+                            and leader of the Fantastic Four. In comics,
+                            his body can stretch and reshape.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Vanessa Kirby — Sue Storm / Invisible Woman</summary>
+                        <p>
+                            Character background: a founding Fantastic Four
+                            member whose abilities include invisibility
+                            and protective force fields.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Joseph Quinn — Johnny Storm / Human Torch</summary>
+                        <p>
+                            Character background: Sue's brother, known
+                            for generating and controlling fire and flight.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Ebon Moss-Bachrach — Ben Grimm / The Thing</summary>
+                        <p>
+                            Character background: a founding member of the
+                            Fantastic Four, known for his rocky appearance
+                            and extraordinary strength.
+                        </p>
+                    </details>
+
+                    <h3>NEW AVENGERS</h3>
+
+                    <details class="doom-panel">
+                        <summary>Florence Pugh — Yelena Belova</summary>
+                        <p>
+                            Character background: a highly trained operative
+                            with a complicated history connected to the
+                            Black Widow program.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Sebastian Stan — Bucky Barnes</summary>
+                        <p>
+                            Character background: Steve Rogers' longtime
+                            friend, a former Winter Soldier and a highly
+                            experienced combatant.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Wyatt Russell — John Walker / U.S. Agent</summary>
+                        <p>
+                            Character background: a decorated soldier who
+                            briefly served as Captain America before
+                            adopting the U.S. Agent identity.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>David Harbour — Alexei Shostakov / Red Guardian</summary>
+                        <p>
+                            Character background: a Russian super-soldier
+                            figure and fatherly presence in Yelena's
+                            adopted family.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Hannah John-Kamen — Ava Starr / Ghost</summary>
+                        <p>
+                            Character background: a character whose
+                            unstable molecular condition gives her
+                            phasing abilities.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Lewis Pullman — Bob Reynolds / Sentry</summary>
+                        <p>
+                            Character background: Sentry is an extremely
+                            powerful Marvel Comics character whose stories
+                            explore power and identity.
+                        </p>
+                    </details>
+
+                    <h3>WAKANDA AND TALOKAN</h3>
+
+                    <details class="doom-panel">
+                        <summary>Letitia Wright — Shuri / Black Panther</summary>
+                        <p>
+                            Character background: Wakandan scientist and
+                            protector who carries the Black Panther legacy.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Winston Duke — M'Baku</summary>
+                        <p>
+                            Character background: a powerful Wakandan
+                            leader associated with the Jabari people.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Tenoch Huerta Mejía — Namor</summary>
+                        <p>
+                            Character background: the ruler of Talokan,
+                            a powerful underwater civilization.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Mabel Cadena — Namora</summary>
+                        <p>
+                            Character background: a Talokanil warrior
+                            connected to Namor and the underwater kingdom.
+                        </p>
+                    </details>
+
+                    <h3>X-MEN</h3>
+
+                    <details class="doom-panel">
+                        <summary>Patrick Stewart — Charles Xavier / Professor X</summary>
+                        <p>
+                            Character background: founder and mentor of
+                            the X-Men, known for powerful telepathy.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Ian McKellen — Erik Lehnsherr / Magneto</summary>
+                        <p>
+                            Character background: a mutant with magnetic
+                            powers and one of the X-Men's most important
+                            allies and adversaries.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>James Marsden — Scott Summers / Cyclops</summary>
+                        <p>
+                            Character background: an X-Men leader whose
+                            eyes emit powerful optic blasts.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Kelsey Grammer — Hank McCoy / Beast</summary>
+                        <p>
+                            Character background: a brilliant scientist
+                            and mutant known for great strength and agility.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Alan Cumming — Kurt Wagner / Nightcrawler</summary>
+                        <p>
+                            Character background: a mutant known for
+                            teleportation, agility and his distinctive
+                            appearance.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Rebecca Romijn — Raven Darkholme / Mystique</summary>
+                        <p>
+                            Character background: a mutant shapeshifter
+                            who can change her physical appearance.
+                        </p>
+                    </details>
+
+                    <details class="doom-panel">
+                        <summary>Channing Tatum — Remy LeBeau / Gambit</summary>
+                        <p>
+                            Character background: a mutant known for
+                            charging objects with kinetic energy.
+                        </p>
+                    </details>
+
+                </div>
+
+            </section>
+
+        </div>
+        <!-- END ARCHIVE CONTENT -->
+
+    </main>
+
+    <!-- CINEMATIC TRANSITION -->
+    <div class="transition-screen" id="transitionScreen">
+        <div class="transition-text">
+            WELCOME TO THE MULTIVERSE
+        </div>
+    </div>
+
+</body>
+</html>
